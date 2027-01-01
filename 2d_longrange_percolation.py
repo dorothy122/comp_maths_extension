@@ -66,6 +66,7 @@ def long_range(p,a,q):
 # -------------
 
 Q = [0,0.0005,0.001, 0.002, 0.005, 0.01]
+average_cluster_sizes = []
 
 for q in Q:
 	allClusters = long_range(0.5, 0.5, q)
@@ -100,12 +101,12 @@ for q in Q:
 
 	print("max size for q = ", q, ": ", maxS)
 
-
+	# average cluster size
+	average_cluster_sizes.append(np.sum((sizes**2)*cluster_number_densitys) / np.sum(sizes*cluster_number_densitys))
 
 
 plt.xlabel("s (log scale)", fontsize=13)
 plt.ylabel("n(s,p) (log scale)", fontsize=13)
-#plt.yscale("log")
 plt.title(f"n(s,p) for a {L}x{L} Lattice", fontsize=14)
 plt.legend(fontsize=13)
 
@@ -114,26 +115,13 @@ plt.yticks(fontsize=13)
 
 plt.show()
 
+# average cluster size
+plt.plot(Q, average_cluster_sizes, 'o-', color="tab:blue", markersize=4)
 
 
+plt.xlabel("q", fontsize=13)
+plt.ylabel("Average Cluster Size", fontsize=13)
+plt.title(f"Average Cluster Size for a {L}x{L} Lattice", fontsize=14)
+plt.show()
 
-
-# cnds=allClusters/(L**2*N)
-# n,sbins = np.histogram(allClusters,bins= [math.log(i) for i in (range(1,mV)  )])
-
-
-# s = 0.5*(sbins[1:]+sbins[:-1])
-# nsp = n/(L*N)
-# sxi = -1.0/np.log(p)
-# nsptheory = (1-p)**2*np.exp(-s/sxi)
-
-# plt.plot(s,nsp,'o',s,nsptheory,'-')
-# plt.xlabel('$s$')
-# plt.ylabel('$n(s,p)$') 
-# plt.show()
-
-# sizes, numberOfSize = np.unique(allClusters, return_counts=True)
-
-
-# hist, bins=np.histogram(sizes)
 
